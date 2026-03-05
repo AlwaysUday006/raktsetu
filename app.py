@@ -59,12 +59,18 @@ def init_db():
 
     # Pre-seed existing users into donors table if they don't exist
     users = [
-        ("ashwini123", "ashwini321", "Ashwini Kumar", "O+", "Mumbai", 19.0760, 72.8777),
+        ("ashwini123", "ashwini321", "Ashwini Kumar", "B+", "Mumbai", 19.0760, 72.8777),
         ("isha123", "isha321", "Isha Sharma", "B+", "Pune", 18.5204, 73.8567)
     ]
     for uname, pwd, name, b, city, lat, lon in users:
         c.execute("INSERT OR IGNORE INTO donors (username, password, name, blood, city, lat, lon) VALUES (?, ?, ?, ?, ?, ?, ?)",
                   (uname, pwd, name, b, city, lat, lon))
+        # Step 2: Ensure existing users have B+ blood group and are Active for matching
+        c.execute("UPDATE donors SET blood='B+', availability='Active' WHERE username=?", (uname,))
+
+    # Step 1: Clear existing request data
+    c.execute("DELETE FROM requests")
+    c.execute("DELETE FROM donation_history")
 
     conn.commit()
     conn.close()
@@ -136,9 +142,10 @@ def dashboard():
     c.execute("SELECT blood_group, location, timestamp, status, urgency FROM requests WHERE username=? ORDER BY timestamp DESC", (username,))
     my_requests = [dict(row) for row in c.fetchall()]
 
-    # 3. Pending Requests
+    # 3. Pending Requests (Nearby) - Matching logic from Step 8
     pending_requests = []
     if availability == "Active" and user_blood != "N/A":
+        # Filter: request.username != current_user AND request.blood_group == current_user_blood_group
         c.execute("SELECT id, username, blood_group, location, latitude, longitude, urgency, timestamp FROM requests WHERE blood_group=? AND status='Searching' AND username!=?", 
                   (user_blood, username))
         for row in c.fetchall():
@@ -146,16 +153,16 @@ def dashboard():
             if user_lat and user_lon and row['latitude'] and row['longitude']:
                 dist = haversine_distance(user_lat, user_lon, row['latitude'], row['longitude'])
             
-            if dist is None or dist <= 50:
-                pending_requests.append({
-                    "id": row['id'],
-                    "requester": row['username'],
-                    "blood_group": row['blood_group'],
-                    "location": row['location'],
-                    "urgency": row['urgency'],
-                    "timestamp": row['timestamp'],
-                    "distance": round(dist, 1) if dist else "N/A"
-                })
+            # Distance is calculated but showing for all matching blood groups as per Step 3/4
+            pending_requests.append({
+                "id": row['id'],
+                "requester": row['username'],
+                "blood_group": row['blood_group'],
+                "location": row['location'],
+                "urgency": row['urgency'],
+                "timestamp": row['timestamp'],
+                "distance": round(dist, 1) if dist else "N/A"
+            })
 
     # 4. Completed Donations
     c.execute("SELECT donor_name as donor, receiver_name as receiver, blood_group as blood, location, donation_date as date FROM donation_history WHERE donor_username=? OR receiver_username=? ORDER BY donation_date DESC", 
