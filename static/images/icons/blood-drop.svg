@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+    <!-- blood-drop icon with shading and medical cross -->
+    <!-- Credit: Based on the design provided by the User, matching the medical startup aesthetic of RaktSetu -->
+    <path fill="#f3395b" d="M256 0C161 129 80 236 80 327c0 102 79 185 176 185s176-83 176-185c0-91-81-198-176-327z"/>
+    <path fill="#da1a3a" d="M256 0c26 36 51 72 75 109 46 72 101 158 101 218 0 102-79 185-176 185V0z"/>
+    <!-- Medical Cross -->
+    <path fill="#ffffff" d="M344 232h-56v-56c0-9-7-16-16-16h-32c-9 0-16 7-16 16v56h-56c-9 0-16 7-16 16v32c0 9 7 16 16 16h56v56c0 9 7 16 16 16h32c9 0 16-7 16-16v-56h56c9 0 16-7 16-16v-32c0-9-7-16-16-16z"/>
+</svg>

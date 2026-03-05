@@ -1,0 +1,61 @@
+{% extends "base.html" %}
+
+{% block title %}Donor Records | RaktSetu Admin{% endblock %}
+
+{% block content %}
+<main class="container" style="padding: 40px 0;">
+    <div class="mb-4">
+        <h2>Donor Records</h2>
+        <p style="color: var(--text-muted);">Comprehensive list of all registered donors in the network.</p>
+    </div>
+
+    <div class="card" style="padding: 0; overflow: hidden;">
+        <table style="width: 100%; border-collapse: collapse;">
+            <thead>
+                <tr>
+                    <th
+                        style="padding: 15px; text-align: left; background: var(--primary-light); color: var(--primary-dark);">
+                        Name</th>
+                    <th
+                        style="padding: 15px; text-align: left; background: var(--primary-light); color: var(--primary-dark);">
+                        Blood</th>
+                    <th
+                        style="padding: 15px; text-align: left; background: var(--primary-light); color: var(--primary-dark);">
+                        City</th>
+                    <th
+                        style="padding: 15px; text-align: left; background: var(--primary-light); color: var(--primary-dark);">
+                        Phone</th>
+                    <th
+                        style="padding: 15px; text-align: left; background: var(--primary-light); color: var(--primary-dark);">
+                        Status</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for donor in donors %}
+                <tr>
+                    <td style="padding: 15px; border-bottom: 1px solid var(--border-color);">{{ donor.name }}</td>
+                    <td
+                        style="padding: 15px; border-bottom: 1px solid var(--border-color); font-weight: 700; color: var(--primary-color);">
+                        {{ donor.blood }}</td>
+                    <td style="padding: 15px; border-bottom: 1px solid var(--border-color);">{{ donor.city }}</td>
+                    <td style="padding: 15px; border-bottom: 1px solid var(--border-color);">{{ donor.phone }}</td>
+                    <td style="padding: 15px; border-bottom: 1px solid var(--border-color);">
+                        {% if donor.availability == 'Active' %}
+                        <span style="color: #2E7D32; font-weight: 600;">{{ donor.availability }}</span>
+                        {% else %}
+                        <span style="color: #C62828; font-weight: 600;">{{ donor.availability }}</span>
+                        {% endif %}
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+
+    <div class="text-center mt-4">
+        <a href="/admin/dashboard" style="color: var(--text-muted); text-decoration: none; font-size: 0.9rem;">
+            &larr; Back to Admin Dashboard
+        </a>
+    </div>
+</main>
+{% endblock %}

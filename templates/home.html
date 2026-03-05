@@ -1,0 +1,99 @@
+{% extends "base.html" %}
+
+{% block title %}RaktSetu – Smart Blood Donor Matching System{% endblock %}
+
+{% block content %}
+{% if request.args.get('registered') %}
+<div style="background: #2D6A4F; color: white; text-align: center; padding: 12px; font-weight: 600;">
+    Thank you for joining our network! Your registration was successful.
+</div>
+{% endif %}
+
+<main>
+    <!-- HERO SECTION -->
+    <section class="container hero">
+        <div class="hero-content">
+            <h1>Donate Blood. <br><span>Save Lives.</span></h1>
+            <p>AI-powered platform connecting blood donors and patients instantly. Join our emergency response network
+                today.</p>
+            <div class="hero-btns">
+                <a href="/register" class="btn btn-primary">
+                    <i data-lucide="user-plus"></i>
+                    Register as Donor
+                </a>
+                <a href="/request" class="btn btn-outline">
+                    <i data-lucide="search"></i>
+                    Request Blood
+                </a>
+            </div>
+        </div>
+        <div class="hero-image">
+            <img src="{{ url_for('static', filename='hero_v2.png') }}" alt="RaktSetu Medical Illustration">
+        </div>
+    </section>
+
+    <!-- STATISTICS SECTION -->
+    <section class="bg-light">
+        <div class="container stats-grid">
+            <div class="stat-item">
+                <h3 class="counter" data-target="1540">1,540</h3>
+                <p>Registered Donors</p>
+            </div>
+            <div class="stat-item">
+                <h3 class="counter" data-target="820">820</h3>
+                <p>Matches Made</p>
+            </div>
+            <div class="stat-item">
+                <h3 class="counter" data-target="2450">2,450</h3>
+                <p>Lives Impacted</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- FEATURES SECTION -->
+    <section class="container features" style="padding: 80px 20px;">
+        <div class="section-header" style="text-align: center; margin-bottom: 60px;">
+            <h2>Smart Features for Life-Saving</h2>
+            <p>Advanced matching algorithms and real-time alerts ensure blood reaches those who need it most.</p>
+        </div>
+        <div class="features-grid">
+            <div class="feature-card">
+                <div class="feature-icon">
+                    <i data-lucide="zap"></i>
+                </div>
+                <h3>Smart AI Matching</h3>
+                <p>Our intelligent system finds the nearest compatible blood donors based on live location.</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon">
+                    <i data-lucide="bell"></i>
+                </div>
+                <h3>Emergency Alerts</h3>
+                <p>Immediate notifications to local donors when a critical blood type request is posted.</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon">
+                    <i data-lucide="users"></i>
+                </div>
+                <h3>Community Network</h3>
+                <p>Join a dedicated ecosystem of hospitals and volunteers committed to eliminating blood scarcity.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- CALL TO ACTION -->
+    <section class="container">
+        <div class="feature-card"
+            style="background: linear-gradient(135deg, #E53935 0%, #B71C1C 100%); color: white; border: none; text-align: center; padding: 60px 40px; margin-bottom: 80px; border-radius: 24px;">
+            <h2 style="font-size: 2.2rem; margin-bottom: 16px; color: white;">Ready to make a difference?</h2>
+            <p
+                style="color: rgba(255,255,255,0.9); margin-bottom: 32px; font-size: 1.1rem; max-width: 600px; margin-left: auto; margin-right: auto;">
+                Whether you're a donor or a patient, RaktSetu is here to facilitate life-saving connections.</p>
+            <div style="display: flex; gap: 16px; justify-content: center; flex-wrap: wrap;">
+                <a href="/register" class="btn" style="background: white; color: #E53935;">Register as Donor</a>
+                <a href="/request" class="btn" style="border: 2px solid white; color: white;">Find Donor</a>
+            </div>
+        </div>
+    </section>
+</main>
+{% endblock %}

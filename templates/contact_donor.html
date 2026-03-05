@@ -1,0 +1,99 @@
+{% extends "base.html" %}
+
+{% block title %}Contact Donor | RaktSetu{% endblock %}
+
+{% block content %}
+<main class="container" style="padding: 40px 0;">
+    <div class="card" style="max-width: 600px; margin: 0 auto;">
+        <div class="text-center mb-4">
+            <span class="icon icon-mail"
+                style="color: var(--primary-color); font-size: 3rem; margin-bottom: 10px; display: block;"></span>
+            <h2>Contact Donor</h2>
+            <p style="color: var(--text-muted); font-size: 0.9rem;">Send a message to <strong>{{ donor.name }}</strong>
+                regarding your blood request.</p>
+        </div>
+
+        <!-- Donor Brief (Public Info) -->
+        <div
+            style="background: var(--primary-light); padding: 15px; border-radius: var(--radius); margin-bottom: 30px; display: flex; justify-content: space-around;">
+            <div style="text-align: center;">
+                <span
+                    style="display: block; font-size: 0.75rem; color: var(--text-muted); font-weight: 600; text-transform: uppercase;">Blood
+                    Group</span>
+                <span style="font-weight: 700; color: var(--primary-color);">{{ donor.blood }}</span>
+            </div>
+            <div style="text-align: center;">
+                <span
+                    style="display: block; font-size: 0.75rem; color: var(--text-muted); font-weight: 600; text-transform: uppercase;">Location</span>
+                <span style="font-weight: 700;">{{ donor.city }}</span>
+            </div>
+        </div>
+
+        <form action="https://formspree.io/f/mgonwyjg" method="POST">
+            <!-- Formspree Configuration -->
+            <input type="hidden" name="_next" value="{{ url_for('request_blood', _external=True) }}">
+            <input type="hidden" name="_subject" value="New Blood Donation Request from RaktSetu">
+            <input type="text" name="_gotcha" style="display:none">
+
+            <!-- Hidden donor metadata for Formspree context -->
+            <input type="hidden" name="donor_name" value="{{ donor.name }}">
+            <input type="hidden" name="donor_city" value="{{ donor.city }}">
+            <input type="hidden" name="donor_blood" value="{{ donor.blood }}">
+
+            <div class="form-group">
+                <label for="requester_name">Your Name *</label>
+                <input type="text" id="requester_name" name="name" placeholder="Enter your full name" required>
+            </div>
+
+            <div class="form-group">
+                <label for="requester_email">Your Email Address *</label>
+                <input type="email" id="requester_email" name="email" placeholder="example@email.com" required>
+            </div>
+
+            <div class="form-grid" style="grid-template-columns: 1fr 1fr;">
+                <div class="form-group">
+                    <label for="blood_needed">Blood Group Needed *</label>
+                    <select id="blood_needed" name="blood_needed" required>
+                        <option value="{{ donor.blood }}" selected>{{ donor.blood }}</option>
+                        <option value="A+">A+</option>
+                        <option value="A-">A-</option>
+                        <option value="B+">B+</option>
+                        <option value="B-">B-</option>
+                        <option value="AB+">AB+</option>
+                        <option value="AB-">AB-</option>
+                        <option value="O+">O+</option>
+                        <option value="O-">O-</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="urgency">Urgency Level *</label>
+                    <select id="urgency" name="urgency" required>
+                        <option value="Normal">Normal</option>
+                        <option value="Urgent" selected>Urgent</option>
+                        <option value="Critical">Critical</option>
+                    </select>
+                </div>
+            </div>
+
+            <div class="form-group">
+                <label for="message">Your Message *</label>
+                <textarea id="message" name="message" rows="4"
+                    placeholder="Briefly describe the emergency and how to reach you..." required></textarea>
+            </div>
+
+            <div class="text-center mt-4">
+                <button type="submit" class="submit-btn" style="width: auto; padding: 12px 40px;">
+                    Send Request to Donor
+                </button>
+            </div>
+        </form>
+
+        <div class="text-center mt-4 pt-4" style="border-top: 1px solid var(--border-color);">
+            <a href="/request" style="color: var(--text-muted); text-decoration: none; font-size: 0.9rem;">
+                &larr; Back to Search
+            </a>
+        </div>
+    </div>
+</main>
+{% endblock %}

@@ -1,0 +1,170 @@
+{% extends "base.html" %}
+
+{% block title %}Dashboard | RaktSetu{% endblock %}
+
+{% block content %}
+<main>
+    <div class="dashboard-header">
+        <div class="container">
+            <h1 class="dashboard-title" style="display: flex; align-items: center; gap: 12px;">
+                <!-- blood-drop icon by Creativedia Icon on IconScout -->
+                <img src="{{ url_for('static', filename='images/icons/blood-drop.svg') }}" alt="RaktSetu Icon"
+                    style="height: 1em; width: auto;">
+                RaktSetu Dashboard
+            </h1>
+            <p style="color: var(--text-muted); font-size: 1.1rem; font-weight: 500;">Welcome, {{ username }}</p>
+        </div>
+    </div>
+
+    <div class="container" style="padding-bottom: 60px;">
+        <!-- 5 SECTION DASHBOARD GRID -->
+        <div class="dashboard-grid">
+            <!-- SECTION 1: Find Blood Donor -->
+            <a href="/request" class="nav-card">
+                <span class="icon icon-search"></span>
+                <h3>Find Donor</h3>
+                <p>Search for donors near you</p>
+            </a>
+
+            <!-- SECTION 2: My Blood Requests -->
+            <a href="#my-requests" class="nav-card">
+                <span class="icon icon-history"></span>
+                <h3>My Requests</h3>
+                <p>Track your search history</p>
+            </a>
+
+            <!-- SECTION 3: Nearby Blood Banks -->
+            <a href="/bloodbanks" class="nav-card">
+                <span class="icon icon-location"></span>
+                <h3>Blood Banks</h3>
+                <p>Find authorized centers</p>
+            </a>
+
+            <!-- SECTION 4: My Availability -->
+            <a href="/toggle-availability" class="nav-card">
+                <span class="icon icon-heart"></span>
+                <h3>Availability</h3>
+                <p>Status:
+                    {% if availability == 'Active' %}
+                    <span style="font-weight:700; color:#2E7D32;">{{ availability }}</span>
+                    {% else %}
+                    <span style="font-weight:700; color:#C62828;">{{ availability }}</span>
+                    {% endif %}
+                </p>
+            </a>
+
+            <!-- SECTION 5: Pending Requests -->
+            <a href="#pending-requests" class="nav-card">
+                <span class="icon icon-zap"></span>
+                <h3>Help Others</h3>
+                <p>{{ pending_requests|length }} matching requests</p>
+            </a>
+        </div>
+
+        <!-- PENDING REQUESTS MATCHING SECTION -->
+        <div id="pending-requests" class="mt-4" style="padding-top: 60px;">
+            <h2 style="margin-bottom: 24px; color: var(--primary-color);">Pending Requests (Nearby)</h2>
+            {% if pending_requests %}
+            <div class="results-grid"
+                style="display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 30px;">
+                {% for req in pending_requests %}
+                <div class="card" style="padding: 24px; height: 100%; display: flex; flex-direction: column;">
+                    <div
+                        style="display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 15px;">
+                        <span style="font-weight: 800; color: var(--primary-color); font-size: 1.5rem;">{{
+                            req.blood_group }}</span>
+                        <span
+                            style="background: #FFF3E0; color: #E65100; padding: 4px 12px; border-radius: 20px; font-size: 0.8rem; font-weight: 700;">{{
+                            req.urgency }}</span>
+                    </div>
+                    <div style="flex-grow: 1;">
+                        <p style="margin-bottom: 8px;"><b>Location:</b> {{ req.location }} ({{ req.distance }} km)</p>
+                        <p style="margin-bottom: 8px;"><b>Requested by:</b> {{ req.requester }}</p>
+                        <p style="margin-bottom: 8px; font-size: 0.9rem; color: var(--text-muted);"><b>Time:</b> {{
+                            req.timestamp }}</p>
+                    </div>
+                    <a href="/respond-request/{{ req.id }}" class="submit-btn" style="width: 100%; margin-top: 20px;">I
+                        Can Help</a>
+                </div>
+                {% endfor %}
+            </div>
+            {% else %}
+            <div class="card text-center" style="padding: 40px;">
+                <p style="color: var(--text-muted);">No matching pending requests at the moment. Switch availability to
+                    'Active' to receive alerts.</p>
+            </div>
+            {% endif %}
+        </div>
+
+        <!-- MY BLOOD REQUESTS HISTORY -->
+        <div id="my-requests" class="mt-4" style="padding-top: 60px;">
+            <h2 style="margin-bottom: 24px;">My Blood Requests</h2>
+            {% if my_requests %}
+            <div class="results-grid"
+                style="display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 24px;">
+                {% for req in my_requests %}
+                <div class="card" style="padding: 24px;">
+                    <div
+                        style="display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 12px;">
+                        <span style="font-weight: 800; color: var(--primary-color); font-size: 1.2rem;">{{
+                            req.blood_group }}</span>
+                        <span style="font-size: 0.75rem; color: var(--text-muted);">{{ req.timestamp }}</span>
+                    </div>
+                    <p style="margin-bottom: 8px;"><b>Location:</b> {{ req.location }}</p>
+                    <p style="font-size: 0.9rem;"><b>Urgency:</b> {{ req.urgency }}</p>
+                    <p style="font-size: 0.9rem;"><b>Status:</b>
+                        {% if req.status == 'Accepted' %}
+                        <span style="font-weight: 700; color: #2E7D32;">{{ req.status }}</span>
+                        {% elif req.status == 'Completed' %}
+                        <span style="font-weight: 700; color: #1565C0;">{{ req.status }}</span>
+                        {% else %}
+                        <span style="font-weight: 700; color: var(--primary-color);">{{ req.status }}</span>
+                        {% endif %}
+                    </p>
+                </div>
+                {% endfor %}
+            </div>
+            {% else %}
+            <div class="card text-center" style="padding: 40px;">
+                <p style="color: var(--text-muted);">You haven't made any blood requests yet.</p>
+            </div>
+            {% endif %}
+        </div>
+
+        <!-- MY COMPLETED DONATIONS -->
+        <div class="mt-4" style="padding-top: 60px;">
+            <h2 style="margin-bottom: 24px;">My Donation History</h2>
+            {% if history %}
+            <div class="card">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Donor</th>
+                            <th>Receiver</th>
+                            <th>Blood Group</th>
+                            <th>Location</th>
+                            <th>Date</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for item in history %}
+                        <tr>
+                            <td>{{ item.donor }}</td>
+                            <td>{{ item.receiver }}</td>
+                            <td>{{ item.blood }}</td>
+                            <td>{{ item.location }}</td>
+                            <td>{{ item.date }}</td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+            {% else %}
+            <div class="card text-center" style="padding: 40px;">
+                <p style="color: var(--text-muted);">No donation history available yet.</p>
+            </div>
+            {% endif %}
+        </div>
+    </div>
+</main>
+{% endblock %}

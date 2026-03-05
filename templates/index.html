@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>RaktSetu – Smart Blood Donor Matching System</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/navbar.css') }}">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+    <script src="https://unpkg.com/lucide@latest"></script>
+</head>
+
+<body>
+
+    {% if request.path == '/' %}
+    <div class="pill-nav-container">
+        <nav class="pill-nav">
+            <a href="/" class="pill-logo" aria-label="Home">
+                <i data-lucide="droplet"></i>
+            </a>
+
+            <div class="pill-nav-items desktop-only">
+                <ul class="pill-list">
+                    <li>
+                        <a href="/" class="pill {% if request.path == '/' %}is-active{% endif %}">
+                            <span class="hover-circle"></span>
+                            <span class="label-stack">
+                                <span class="pill-label">Home</span>
+                                <span class="pill-label-hover">Home</span>
+                            </span>
+                        </a>
+                    </li>
+                    <li>
+                        <a href="/register" class="pill {% if request.path == '/register' %}is-active{% endif %}">
+                            <span class="hover-circle"></span>
+                            <span class="label-stack">
+                                <span class="pill-label">Register</span>
+                                <span class="pill-label-hover">Register</span>
+                            </span>
+                        </a>
+                    </li>
+                    <li>
+                        <a href="/request" class="pill {% if request.path == '/request' %}is-active{% endif %}">
+                            <span class="hover-circle"></span>
+                            <span class="label-stack">
+                                <span class="pill-label">Request</span>
+                                <span class="pill-label-hover">Request</span>
+                            </span>
+                        </a>
+                    </li>
+                    <li>
+                        <a href="/bloodbanks" class="pill {% if request.path == '/bloodbanks' %}is-active{% endif %}">
+                            <span class="hover-circle"></span>
+                            <span class="label-stack">
+                                <span class="pill-label">Banks</span>
+                                <span class="pill-label-hover">Banks</span>
+                            </span>
+                        </a>
+                    </li>
+                </ul>
+            </div>
+
+            <button class="mobile-menu-button mobile-only" aria-label="Toggle menu">
+                <span class="hamburger-line"></span>
+                <span class="hamburger-line"></span>
+            </button>
+        </nav>
+
+        <div class="mobile-menu-popover mobile-only">
+            <ul class="mobile-menu-list">
+                <li><a href="/" class="mobile-menu-link {% if request.path == '/' %}is-active{% endif %}">Home</a></li>
+                <li><a href="/register"
+                        class="mobile-menu-link {% if request.path == '/register' %}is-active{% endif %}">Register</a>
+                </li>
+                <li><a href="/request"
+                        class="mobile-menu-link {% if request.path == '/request' %}is-active{% endif %}">Request</a>
+                </li>
+                <li><a href="/bloodbanks"
+                        class="mobile-menu-link {% if request.path == '/bloodbanks' %}is-active{% endif %}">Blood
+                        Banks</a></li>
+            </ul>
+        </div>
+    </div>
+    {% endif %}
+
+    {% if request.args.get('registered') %}
+    <div style="background: #2D6A4F; color: white; text-align: center; padding: 12px; font-weight: 600;">
+        Thank you for joining our network! Your registration was successful.
+    </div>
+    {% endif %}
+
+    <main>
+        <!-- HERO SECTION -->
+        <section class="container hero">
+            <div class="hero-content">
+                <h1>Donate Blood. <br><span>Save Lives.</span></h1>
+                <p>AI-powered platform connecting blood donors and patients instantly. Join our emergency
+                    response network today.</p>
+                <div class="hero-btns">
+                    <a href="/register" class="btn btn-primary">
+                        <i data-lucide="user-plus"></i>
+                        Register as Donor
+                    </a>
+                    <a href="/request" class="btn btn-outline">
+                        <i data-lucide="search"></i>
+                        Request Blood
+                    </a>
+                </div>
+            </div>
+            <div class="hero-image">
+                <img src="{{ url_for('static', filename='hero_v2.png') }}" alt="BloodLink AI Medical Illustration">
+            </div>
+        </section>
+
+        <!-- STATISTICS SECTION -->
+        <section class="bg-light">
+            <div class="container stats-grid">
+                <div class="stat-item">
+                    <h3 class="counter" data-target="1540">1,540</h3>
+                    <p>Registered Donors</p>
+                </div>
+                <div class="stat-item">
+                    <h3 class="counter" data-target="820">820</h3>
+                    <p>Matches Made</p>
+                </div>
+                <div class="stat-item">
+                    <h3 class="counter" data-target="2450">2,450</h3>
+                    <p>Lives Impacted</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- FEATURES SECTION -->
+        <section class="container features">
+            <div class="section-header">
+                <h2>Smart Features for Life-Saving</h2>
+                <p>Advanced matching algorithms and real-time alerts ensure blood reaches those who need it most, when
+                    they need it most.</p>
+            </div>
+            <div class="features-grid">
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i data-lucide="zap"></i>
+                    </div>
+                    <h3>Smart AI Matching</h3>
+                    <p>Our intelligent system finds the nearest compatible blood donors based on live location and
+                        health profiles.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i data-lucide="bell"></i>
+                    </div>
+                    <h3>Emergency Alerts</h3>
+                    <p>Immediate push notifications to local donors when a critical blood type request is posted by
+                        hospitals.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i data-lucide="users"></i>
+                    </div>
+                    <h3>Community Network</h3>
+                    <p>Join a dedicated ecosystem of hospitals and volunteers committed to eliminating blood scarcity.
+                    </p>
+                </div>
+            </div>
+        </section>
+
+        <!-- CALL TO ACTION -->
+        <section class="container">
+            <div class="feature-card"
+                style="background: linear-gradient(135deg, #E53935 0%, #B71C1C 100%); color: white; border: none; text-align: center; padding: 60px 40px;">
+                <h2 style="font-size: 2.2rem; margin-bottom: 16px; color: white;">Ready to make a difference?</h2>
+                <p
+                    style="color: rgba(255,255,255,0.9); margin-bottom: 32px; font-size: 1.1rem; max-width: 600px; margin-left: auto; margin-right: auto;">
+                    Whether you're a donor or a patient, BloodLink AI is here to facilitate life-saving connections.</p>
+                <div style="display: flex; gap: 16px; justify-content: center; flex-wrap: wrap;">
+                    <a href="/register" class="btn" style="background: white; color: #E53935;">Register as Donor</a>
+                    <a href="/request" class="btn" style="border: 2px solid white; color: white;">Find Donor</a>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <div class="container footer-grid">
+            <div class="footer-brand">
+                <a href="/" class="logo">
+                    <i data-lucide="droplet"></i>
+                    RaktSetu
+                </a>
+                <p>Revolutionizing blood donation with AI-powered matching and real-time emergency response networks.
+                </p>
+            </div>
+            <div class="footer-links">
+                <h4>System</h4>
+                <ul>
+                    <li><a href="/">Home</a></li>
+                    <li><a href="/request">Request Blood</a></li>
+                    <li><a href="/register">Register</a></li>
+                </ul>
+            </div>
+            <div class="footer-links">
+                <h4>Support</h4>
+                <ul>
+                    <li><a href="#">Help Center</a></li>
+                    <li><a href="#">Privacy Policy</a></li>
+                    <li><a href="#">Terms of Use</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <div class="container">
+                <p>&copy; 2026 RaktSetu. All rights reserved. Built with love for humanity.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="{{ url_for('static', filename='script.js') }}"></script>
+    <script src="{{ url_for('static', filename='js/navbar.js') }}"></script>
+</body>
+
+</html>

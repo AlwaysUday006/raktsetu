@@ -1,0 +1,60 @@
+{% extends "base.html" %}
+
+{% block title %}Admin Dashboard | RaktSetu{% endblock %}
+
+{% block content %}
+<main class="container" style="padding: 40px 0;">
+    <div class="mb-4">
+        <h2>Administrator Dashboard</h2>
+        <p style="color: var(--text-muted);">Monitor and manage the blood donor network.</p>
+    </div>
+
+    <div class="dashboard-grid">
+        <a href="/admin/donors" class="nav-card">
+            <span class="icon icon-users"></span>
+            <h3>Donor Records</h3>
+            <p>View all registered donor information</p>
+        </a>
+        <div class="nav-card">
+            <span class="icon icon-heart"></span>
+            <h3>{{ donor_count }}</h3>
+            <p>Total Donors Registered</p>
+        </div>
+    </div>
+
+    <!-- ADMIN DONATION HISTORY -->
+    <div class="mt-4" style="padding-top: 60px;">
+        <h2 style="margin-bottom: 24px;">Completed Donation History</h2>
+        {% if history %}
+        <div class="card">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Donor Name</th>
+                        <th>Receiver Name</th>
+                        <th>Blood Group</th>
+                        <th>Location</th>
+                        <th>Date</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for item in history %}
+                    <tr>
+                        <td>{{ item.donor }}</td>
+                        <td>{{ item.receiver }}</td>
+                        <td>{{ item.blood }}</td>
+                        <td>{{ item.location }}</td>
+                        <td>{{ item.date }}</td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+        {% else %}
+        <div class="card text-center" style="padding: 40px;">
+            <p style="color: var(--text-muted);">No completed donations found in the database.</p>
+        </div>
+        {% endif %}
+    </div>
+</main>
+{% endblock %}

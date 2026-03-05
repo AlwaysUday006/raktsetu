@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Registered Donors | BloodLink AI</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/navbar.css') }}">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+    <script src="https://unpkg.com/lucide@latest"></script>
+</head>
+
+<body>
+    {% if request.path == '/' %}
+    <div class="pill-nav-container">
+        <nav class="pill-nav">
+            <a href="/" class="pill-logo" aria-label="Home">
+                <i data-lucide="droplet"></i>
+            </a>
+
+            <div class="pill-nav-items desktop-only">
+                <ul class="pill-list">
+                    <li>
+                        <a href="/" class="pill {% if request.path == '/' %}is-active{% endif %}">
+                            <span class="hover-circle"></span>
+                            <span class="label-stack">
+                                <span class="pill-label">Home</span>
+                                <span class="pill-label-hover">Home</span>
+                            </span>
+                        </a>
+                    </li>
+                    <li>
+                        <a href="/register" class="pill {% if request.path == '/register' %}is-active{% endif %}">
+                            <span class="hover-circle"></span>
+                            <span class="label-stack">
+                                <span class="pill-label">Register</span>
+                                <span class="pill-label-hover">Register</span>
+                            </span>
+                        </a>
+                    </li>
+                    <li>
+                        <a href="/request" class="pill {% if request.path == '/request' %}is-active{% endif %}">
+                            <span class="hover-circle"></span>
+                            <span class="label-stack">
+                                <span class="pill-label">Request</span>
+                                <span class="pill-label-hover">Request</span>
+                            </span>
+                        </a>
+                    </li>
+                    <li>
+                        <a href="/donors" class="pill {% if request.path == '/donors' %}is-active{% endif %}">
+                            <span class="hover-circle"></span>
+                            <span class="label-stack">
+                                <span class="pill-label">Donors</span>
+                                <span class="pill-label-hover">Donors</span>
+                            </span>
+                        </a>
+                    </li>
+                    <li>
+                        <a href="/bloodbanks" class="pill {% if request.path == '/bloodbanks' %}is-active{% endif %}">
+                            <span class="hover-circle"></span>
+                            <span class="label-stack">
+                                <span class="pill-label">Banks</span>
+                                <span class="pill-label-hover">Banks</span>
+                            </span>
+                        </a>
+                    </li>
+                </ul>
+            </div>
+
+            <button class="mobile-menu-button mobile-only" aria-label="Toggle menu">
+                <span class="hamburger-line"></span>
+                <span class="hamburger-line"></span>
+            </button>
+        </nav>
+
+        <div class="mobile-menu-popover mobile-only">
+            <ul class="mobile-menu-list">
+                <li><a href="/" class="mobile-menu-link {% if request.path == '/' %}is-active{% endif %}">Home</a></li>
+                <li><a href="/register"
+                        class="mobile-menu-link {% if request.path == '/register' %}is-active{% endif %}">Register</a>
+                </li>
+                <li><a href="/request"
+                        class="mobile-menu-link {% if request.path == '/request' %}is-active{% endif %}">Request</a>
+                </li>
+                <li><a href="/donors"
+                        class="mobile-menu-link {% if request.path == '/donors' %}is-active{% endif %}">Donors</a></li>
+                <li><a href="/bloodbanks"
+                        class="mobile-menu-link {% if request.path == '/bloodbanks' %}is-active{% endif %}">Blood
+                        Banks</a></li>
+            </ul>
+        </div>
+    </div>
+    {% endif %}
+
+    <main class="section bg-light">
+        <div class="container">
+            <div class="section-header" style="text-align: center; margin-bottom: 48px;">
+                <h2 style="font-size: 2.5rem; margin-bottom: 16px;">Registered Donors</h2>
+                <p style="color: var(--text-muted);">Trusted heroes in our rescue network</p>
+                <div style="margin-top: 20px;">
+                    <a href="/donor-logout" class="btn"
+                        style="background: #f1f1f1; color: #666; font-size: 0.8rem; padding: 6px 16px; border-radius: 8px; text-decoration: none;">
+                        <i data-lucide="log-out" style="width: 14px; vertical-align: middle;"></i> Admin Logout
+                    </a>
+                </div>
+            </div>
+
+            <div class="results-grid">
+                {% for d in donors %}
+                <div class="result-card">
+                    <div class="card-header">
+                        <div class="card-content">
+                            <h3>{{ d[1] }}</h3>
+                            <div class="location-info">
+                                <i data-lucide="map-pin" style="width: 14px;"></i>
+                                {{ d[3] }}
+                            </div>
+                        </div>
+                        <div class="blood-badge">{{ d[2] }}</div>
+                    </div>
+                    <div class="card-actions">
+                        <a href="tel:{{ d[7] }}" class="btn btn-call">
+                            <i data-lucide="phone"></i>
+                            Call
+                        </a>
+                        <button class="btn btn-request">
+                            <i data-lucide="send"></i>
+                            Ping
+                        </button>
+                    </div>
+                </div>
+                {% endfor %}
+            </div>
+
+            <div style="text-align: center; margin-top: 64px;">
+                <a href="/" class="btn btn-outline">Back to Home</a>
+            </div>
+        </div>
+    </main>
+
+    <footer>
+        <div class="container footer-grid">
+            <div class="footer-brand">
+                <a href="/" class="logo">
+                    <i data-lucide="droplet"></i>
+                    BloodLink AI
+                </a>
+                <p>Revolutionizing blood donation with AI-powered matching and real-time emergency response networks.
+                </p>
+            </div>
+            <div class="footer-links">
+                <h4>System</h4>
+                <ul>
+                    <li><a href="/">Home</a></li>
+                    <li><a href="/donors">Donor List</a></li>
+                    <li><a href="/request">Request Blood</a></li>
+                    <li><a href="/register">Register</a></li>
+                </ul>
+            </div>
+            <div class="footer-links">
+                <h4>Support</h4>
+                <ul>
+                    <li><a href="#">Help Center</a></li>
+                    <li><a href="#">Privacy Policy</a></li>
+                    <li><a href="#">Terms of Use</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <div class="container">
+                <p>&copy; 2026 BloodLink AI. All rights reserved. Built with love for humanity.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="{{ url_for('static', filename='script.js') }}"></script>
+    <script src="{{ url_for('static', filename='js/navbar.js') }}"></script>
+</body>
+
+</html>

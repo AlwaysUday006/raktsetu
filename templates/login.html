@@ -1,0 +1,128 @@
+{% extends "base.html" %}
+
+{% block title %}RaktSetu - Blood Donor Network{% endblock %}
+
+{% block content %}
+<main>
+    <!-- HERO SECTION WITH LOGIN -->
+    <section class="container hero">
+        <div class="hero-content">
+            <h1>RaktSetu</h1>
+            <h3>Connecting Blood Donors with Those in Need</h3>
+            <p><strong>AI-Driven Blood Donor Matching Platform</strong><br>
+                Helping patients quickly find nearby blood donors and life-saving blood banks.</p>
+
+            <div class="hero-image" style="margin: 30px 0;">
+                <img src="{{ url_for('static', filename='hero_v2.png') }}" alt="RaktSetu AI Illustration"
+                    style="max-width: 100%; height: auto;">
+            </div>
+        </div>
+
+        <div class="hero-login-card">
+            <div class="card"
+                style="margin-bottom: 0; max-width: 420px; width: 100%; margin-left: auto; margin-right: auto; padding: 40px;">
+                <div class="text-center" style="margin-bottom: 30px;">
+                    <h2
+                        style="margin: 0 0 8px 0; font-size: 1.8rem; display: flex; align-items: center; justify-content: center; gap: 10px;">
+                        <!-- blood-drop icon by Creativedia Icon on IconScout -->
+                        <img src="{{ url_for('static', filename='images/icons/blood-drop.svg') }}" alt="RaktSetu Icon"
+                            style="height: 1em; width: auto;">
+                        RaktSetu Login
+                    </h2>
+                    <p style="color: var(--text-muted); font-size: 0.95rem; margin: 0;">Connecting Lives Through Blood
+                        Donation</p>
+                </div>
+
+                {% if error %}
+                <div
+                    style="background: var(--primary-light); color: var(--primary-dark); padding: 12px; border-radius: var(--radius); margin-bottom: 20px; font-size: 0.85rem; text-align: center;">
+                    {{ error }}
+                </div>
+                {% endif %}
+
+                <form action="/" method="POST">
+                    <div class="form-group" style="margin-bottom: 20px;">
+                        <label style="margin-bottom: 8px; display: block;">Username</label>
+                        <input type="text" name="username" placeholder="Enter username" required>
+                    </div>
+                    <div class="form-group" style="margin-bottom: 30px;">
+                        <label style="margin-bottom: 8px; display: block;">Password</label>
+                        <input type="password" name="password" placeholder="Enter password" required>
+                    </div>
+
+                    <div style="display: flex; flex-direction: column; gap: 15px;">
+                        <button type="submit" class="submit-btn" name="login_type" value="user" style="width: 100%;">
+                            Login
+                        </button>
+                        <button type="submit" class="btn btn-outline" name="login_type" value="admin"
+                            style="width: 100%;">
+                            Admin Login
+                        </button>
+                        <a href="/register" class="btn btn-outline"
+                            style="border-color: var(--border-color); color: var(--text-main); width: 100%;">
+                            Register as Donor
+                        </a>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- STATISTICS SECTION -->
+    <section class="bg-light">
+        <div class="container stats-grid">
+            <div class="stat-item">
+                <h3>1,540</h3>
+                <p>Registered Donors</p>
+            </div>
+            <div class="stat-item">
+                <h3>820</h3>
+                <p>Matches Made</p>
+            </div>
+            <div class="stat-item">
+                <h3>2,450</h3>
+                <p>Lives Impacted</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- FEATURES SECTION -->
+    <section class="container" style="padding: 100px 0;">
+        <div class="text-center mb-4">
+            <h2 style="font-size: 2.5rem;">Smart Features for Life-Saving</h2>
+            <p style="color: var(--text-muted); max-width: 700px; margin: 0 auto;">Advanced matching algorithms and
+                real-time alerts ensure blood reaches those who need it most.</p>
+        </div>
+
+        <div class="features-grid">
+            <div class="feature-card">
+                <div class="feature-icon"><span class="icon icon-zap"></span></div>
+                <h3>Smart AI Matching</h3>
+                <p>Our intelligent system finds the nearest compatible blood donors based on live location.</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon"><span class="icon icon-bell"></span></div>
+                <h3>Emergency Alerts</h3>
+                <p>Immediate notifications to local donors when a critical blood type request is posted.</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon"><span class="icon icon-users"></span></div>
+                <h3>Community Network</h3>
+                <p>Join a dedicated ecosystem of hospitals and volunteers committed to saving lives.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- CALL TO ACTION -->
+    <section class="container" style="padding-bottom: 100px;">
+        <div class="feature-card"
+            style="background: linear-gradient(135deg, #E53935 0%, #B71C1C 100%); color: white; border: none; text-align: center; padding: 80px 40px; border-radius: 24px;">
+            <h2 style="font-size: 2.5rem; margin-bottom: 16px; color: white;">Ready to make a difference?</h2>
+            <p
+                style="color: rgba(255,255,255,0.9); margin-bottom: 40px; font-size: 1.2rem; max-width: 600px; margin-left: auto; margin-right: auto;">
+                Whether you're a donor or a patient, RaktSetu is here to facilitate life-saving connections.
+            </p>
+        </div>
+    </section>
+</main>
+{% endblock %}

@@ -1,0 +1,104 @@
+{% extends "base.html" %}
+
+{% block title %}Find Blood Donor | RaktSetu{% endblock %}
+
+{% block content %}
+<main class="container" style="padding: 40px 0;">
+    <div class="card">
+        <div class="text-center mb-4">
+            <span class="icon icon-search"
+                style="color: var(--primary-color); font-size: 3rem; margin-bottom: 10px; display: block;"></span>
+            <h2>Find Blood Donor</h2>
+            <p style="color: var(--text-muted); font-size: 0.9rem;">Search for nearby donors who match your blood group.
+            </p>
+        </div>
+
+        <form method="POST" id="search-form">
+            <div class="form-grid" style="display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 20px;">
+                <div class="form-group">
+                    <label>Blood Group Needed *</label>
+                    <select name="blood" required>
+                        <option value="" disabled selected>Select blood group</option>
+                        <option>A+</option>
+                        <option>A-</option>
+                        <option>B+</option>
+                        <option>B-</option>
+                        <option>AB+</option>
+                        <option>AB-</option>
+                        <option>O+</option>
+                        <option>O-</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label>Urgency Level *</label>
+                    <select name="urgency" required>
+                        <option>Normal</option>
+                        <option>Urgent</option>
+                        <option>Critical</option>
+                    </select>
+                </div>
+
+                <div class="form-group location-search-wrapper">
+                    <label>Delivery Location *</label>
+                    <div class="location-input-container">
+                        <input type="text" id="location-input" name="city" placeholder="City or search location"
+                            autocomplete="off" required>
+                        <button type="button" class="location-detect-btn" onclick="getLocation()"
+                            title="Detect location">
+                            <span class="icon icon-location"></span>
+                        </button>
+                        <div id="suggestions-dropdown" class="suggestions-dropdown"></div>
+                    </div>
+                    <input type="hidden" name="lat" id="lat" required>
+                    <input type="hidden" name="lon" id="lon" required>
+                </div>
+            </div>
+
+            <div class="text-center">
+                <button type="submit" class="submit-btn" style="width: auto; padding: 12px 40px;">
+                    Search Donors
+                </button>
+            </div>
+        </form>
+
+        {% if result %}
+        <div style="margin-top: 40px; border-top: 1px solid var(--border-color); padding-top: 30px;">
+            <h3 class="mb-4">Matching Donors Nearby</h3>
+            <div class="results-grid">
+                {% for donor in result %}
+                <div class="card" style="padding: 24px; margin-bottom: 0;">
+                    <div style="display: flex; justify-content: space-between; margin-bottom: 15px;">
+                        <h4 style="margin: 0;">{{ donor.name }}</h4>
+                        <span
+                            style="background: var(--primary-light); color: var(--primary-color); padding: 4px 12px; border-radius: 8px; font-weight: 800; font-size: 0.9rem;">{{
+                            donor.blood }}</span>
+                    </div>
+                    <p
+                        style="font-size: 0.95rem; color: var(--text-muted); margin-bottom: 10px; display: flex; align-items: center; gap: 8px;">
+                        <span class="icon icon-location" style="font-size: 1rem;"></span> {{ donor.city }}
+                    </p>
+                    <p style="font-size: 1rem; font-weight: 600; margin-bottom: 24px;">
+                        Distance: {{ donor.distance }} km away
+                    </p>
+                    <a href="{{ url_for('contact_donor', donor_id=donor.id) }}" class="btn" style="width: 100%;">
+                        Contact Donor
+                    </a>
+                </div>
+                {% endfor %}
+            </div>
+        </div>
+        {% elif result == [] %}
+        <div class="text-center mt-4" style="color: var(--text-muted);">
+            <p>No matching donors found. Try a different blood group or location.</p>
+        </div>
+        {% endif %}
+
+        <div class="text-center mt-4 pt-4" style="border-top: 1px solid var(--border-color);">
+            <a href="/dashboard" style="color: var(--text-muted); text-decoration: none; font-size: 0.9rem;">
+                &larr; Back to Dashboard
+            </a>
+        </div>
+    </div>
+</main>
+{% endblock %}
