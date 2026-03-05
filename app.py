@@ -36,6 +36,7 @@ def init_db():
     # Unified requests table
     c.execute('''CREATE TABLE IF NOT EXISTS requests
                  (id INTEGER PRIMARY KEY AUTOINCREMENT,
+                 
                  username TEXT,
                  blood_group TEXT,
                  location TEXT,
